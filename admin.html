@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Portfolio</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .panel { background: var(--bg-raised); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .panel h2 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-dim); margin: 0 0 1rem; text-transform: uppercase; }
+  label { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); margin-bottom: 0.3rem; letter-spacing: 0.04em; }
+  input[type=text], input[type=password], textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    padding: 0.6rem 0.7rem; border-radius: 3px; font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 1rem;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 60px; }
+  button {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
+    background: transparent; color: var(--text); border: 1px solid var(--border-strong);
+    padding: 0.6rem 1.1rem; border-radius: 3px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .checkrow { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+  .checkrow input { width: auto; margin: 0; }
+  .checkrow label { margin: 0; }
+  .status { font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.8rem; min-height: 1.2em; }
+  .status.ok { color: #8fbf7a; }
+  .status.err { color: #d97b6a; }
+  .status.pending { color: var(--text-dim); }
+  .existing-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .existing-item:last-child { border-bottom: none; }
+  .existing-item .meta { color: var(--text-dim); font-family: var(--font-mono); font-size: 0.72rem; }
+  .warn { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; }
+  .warn strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:640px;">
+  <header class="site">
+    <div>
+      <div class="brand">Admin</div>
+      <div class="role">Upload and manage work</div>
+    </div>
+    <nav class="site"><a href="index.html">View site</a></nav>
+  </header>
+
+  <div class="panel">
+    <h2>Connection</h2>
+    <p class="warn">
+      This page pushes directly to your GitHub repo using a personal access token.
+      <strong>Only enter your token on your own device</strong> — anyone with it and this page can edit your repo.
+      It's stored in this browser's local storage only, never uploaded anywhere except directly to GitHub's API.
+    </p>
+    <label for="owner">GitHub username</label>
+    <input type="text" id="owner" placeholder="e.g. alexchen">
+    <label for="repo">Repository name</label>
+    <input type="text" id="repo" placeholder="e.g. alexchen.github.io">
+    <label for="branch">Branch</label>
+    <input type="text" id="branch" value="main">
+    <label for="token">Personal access token (repo write scope)</label>
+    <input type="password" id="token" placeholder="ghp_...">
+    <button id="save-config">Save connection</button>
+    <div class="status" id="config-status"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Add new work</h2>
+    <label for="file">Image file</label>
+    <input type="text" id="file-name-display" disabled placeholder="No file chosen">
+    <input type="file" id="file" accept="image/*" style="margin-bottom:1rem;">
+    <label for="caption">Caption</label>
+    <textarea id="caption" placeholder="What is this piece?"></textarea>
+    <div class="checkrow">
+      <input type="checkbox" id="featured">
+      <label for="featured">Set as the featured image</label>
+    </div>
+    <button id="upload-btn">Upload</button>
+    <div class="status" id="upload-status"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Existing work</h2>
+    <div id="existing-list"><p class="warn">Connect above to load your current items.</p></div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
